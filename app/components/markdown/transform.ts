@@ -452,7 +452,7 @@ export function parseTaskLists(ast: Node) {
 export function parseCitationUrl(url: string, serverUrl?: string, customUrlSchemes?: string[]): {entityType: string; entityId: string; linkUrl: string} | null {
     // Links with a scheme outside the allowlist must stay plain links so the
     // link renderer can reject them, instead of becoming a clickable entity.
-    if (hasUrlScheme(url) && !isValidAutoLink(url, customUrlSchemes)) {
+    if (customUrlSchemes?.length && hasUrlScheme(url) && !isValidAutoLink(url, customUrlSchemes)) {
         return null;
     }
 
